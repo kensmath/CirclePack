@@ -9200,8 +9200,16 @@ public class CommandStrParser {
 			  return count;
 	   	  }
 
+		  // ========== rupack ========
+		  if (cmd.startsWith("rupa")) {
+			  // experiment with circuPack code for top dics
+			  if (packData.intNodeCount!=0)
+				  return 0;
+			  return 1;
+		  }
+		  
 	      // =========== rotate ===========
-		  else if (cmd.startsWith("rotate")) {
+		  if (cmd.startsWith("rotate")) {
 			  double x=0.0;
 			  try {
 				  x=StringUtil.getOneDouble(flagSegs);
@@ -9211,9 +9219,9 @@ public class CommandStrParser {
 			  }
 	    	  return packData.rotate(x*Math.PI);
 	      }
-
+		  
 	      // ========== rm_? ===========
-	      else if (cmd.startsWith("rm_")) {
+	      if (cmd.startsWith("rm_")) {
 	    	  cmd=cmd.substring(3);
     		  items=new Vector<String>();
 	    	  if (flagSegs!=null && flagSegs.size()>0)

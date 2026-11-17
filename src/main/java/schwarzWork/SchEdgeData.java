@@ -21,8 +21,6 @@ import util.ColorUtil;
  */
 
 public class SchEdgeData {
-	final static double sqrt3=Math.sqrt(3);
-	
 	HalfEdge myHEdge; // which edge is this?
 	int myN; // degree of 'Origin' of 'myHEdge'
 	HalfEdge startCCLW; // start of cclw N-3 schwarzians
@@ -120,7 +118,7 @@ public class SchEdgeData {
 		
 		ArrayList<Double> uarray=SchFlowerData.constraints(uz,pflag);
 		double compU=((1.0+uarray.get(myN-3))/
-			(sqrt3*uarray.get(myN-2)));
+			(CPBase.sqrt3*uarray.get(myN-2)));
 		// put this in the list of uzians
 		uz[myN-2]=compU;
 		newsch[0]=1.0-compU;
@@ -131,7 +129,7 @@ public class SchEdgeData {
 		uz[0]=0.0; // indexed from 1
 		uarray=SchFlowerData.constraints(uz,pflag);
 		compU=((1.0+uarray.get(myN-3))/
-			(sqrt3*uarray.get(myN-2)));
+			(CPBase.sqrt3*uarray.get(myN-2)));
 		// put this in the list of uzians
 		uz[myN-2]=compU;
 		newsch[1]=1.0-compU;
@@ -142,7 +140,7 @@ public class SchEdgeData {
 		uz[0]=0.0; // indexed from 1
 		uarray=SchFlowerData.constraints(uz,pflag);
 		compU=((1.0+uarray.get(myN-3))/
-			(sqrt3*uarray.get(myN-2)));
+			(CPBase.sqrt3*uarray.get(myN-2)));
 		// put this in the list
 		uz[myN-2]=compU;
 		newsch[2]=1.0-compU;

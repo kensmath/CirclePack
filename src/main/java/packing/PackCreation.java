@@ -112,7 +112,7 @@ public class PackCreation {
 		Complex vleft=new Complex(-2.0);
 		Complex vright=null;
 		if (q>0) {
-			Complex tmp=new Complex(0.5,Math.sqrt(3));
+			Complex tmp=new Complex(0.5,CPBase.sqrt3);
 			vright=E.minus(tmp);
 		}
 		else {
@@ -388,7 +388,7 @@ public class PackCreation {
 	 * so gamma is centered at z=i.
 	 * 
 	 * TODO: Additional normalization is an issue. 
-	 * I hope vertex "error" to help guide schwarzian 
+	 * I hope vertex "error" can help guide schwarzian 
 	 * adjustment. Our error is z=x+iy, where x is
 	 * the change in radius of the first/last as a
 	 * fraction of the initial radius, while y is 
@@ -410,7 +410,7 @@ public class PackCreation {
 	 * may not match c_n at start, petals may wrap too 
 	 * far, etc. We recompute c_n at end and return it in
 	 * 'homecs' for the user. 'layoutErr' is a complex
-	 * error in two layouts of c_n.
+	 * error determinecy by the two layouts of c_n.
 	 * @param schvec ArrayList<Double>, intrinsic schwarzians, indexed from 0.
 	 * @param homecs CircleSimple, instantiated by calling routine
 	 * @param order int, =0 if unbranched (default)
@@ -421,6 +421,7 @@ public class PackCreation {
 	public static PackData seed(ArrayList<Double> schvec,
 			CircleSimple homecs,Complex layoutErr,int order) {
 		int n=schvec.size();
+		boolean debug=false;
 		PackDCEL pdcel=RawManip.seed_raw(n);
 		PackData p=new PackData(null);
 		pdcel.fixDCEL(p);
@@ -443,6 +444,15 @@ public class PackCreation {
 	  	p.packDCEL.vertices[n+1].halfedge=nhe;
 	  	p.packDCEL.setAlpha(n+1, null,false);
 	  	p.packDCEL.setGamma(1);
+	  	
+	  	for(int j=1;j<=n;j++)
+			p.setSchwarzian(spokes[j],schvec.get(j-1));
+	 
+// debugging	  	
+/*	  	CommandStrParser.jexecute(p,"layout -s");
+	  	return p;
+	}
+*/	
 	  	
 	  	// get schwarzian closest to uniform n-flower
 	  	double aim=(order+1)*2.0*Math.PI;
@@ -497,7 +507,7 @@ public class PackCreation {
 		ftri.center[2]=new Complex(len); // on x-axis
 		gtri.center[2]=new Complex(len); // on x-axis
 		ftri.radii[1]=ftri.radii[2]=r;
-		gtri.radii[2]=gtri.radii[2]=r;
+		gtri.radii[1]=gtri.radii[2]=r;
 		ftri.setTanPts();
 		gtri.setTanPts();
 		ftri.setBaseMobius();
@@ -510,6 +520,13 @@ public class PackCreation {
 		p.packDCEL.setVertRadii(B+1,ftri.radii[2]);
 		p.packDCEL.setVertCenter(B,new Complex(ftri.center[1]));
 		p.packDCEL.setVertRadii(B,ftri.radii[1]);
+		
+// debugging		
+		if (debug) { // debug=true;
+			System.out.println("Assignments:");
+			System.out.println(" v="+(B+1)+", center: "+ftri.center[2]);
+			System.out.println(" v="+B+", center: "+ftri.center[1]);
+		}
 
 		CircleSimple cs=null;
 		double anglesum=2.0*a; // for accumulating total angle
@@ -524,6 +541,9 @@ public class PackCreation {
 				cs=Schwarzian.getThirdCircle(s,0,gtri.getBaseMobius(),0);
 				int v=B-j;
 				p.packDCEL.setVertCenter(v,cs.center);
+				if (debug) { // debug=true;
+					System.out.println(" v="+v+", center: "+cs.center);
+				}
 				p.packDCEL.setVertRadii(v,cs.rad);
 				double faceangle=gtri.center[1].divide(cs.center).arg();
 				anglesum +=faceangle;
@@ -547,6 +567,9 @@ public class PackCreation {
 				cs=Schwarzian.getThirdCircle(s,2,ftri.getBaseMobius(),0);
 				int v=j+2;
 				p.packDCEL.setVertCenter(v,cs.center);
+				if (debug) { // debug=true;
+					System.out.println(" v="+v+", center: "+cs.center);
+				}
 				p.packDCEL.setVertRadii(v,cs.rad);
 				double faceangle=cs.center.divide(ftri.center[2]).arg();
 				anglesum +=faceangle;
@@ -565,6 +588,9 @@ public class PackCreation {
 		//     but do not record in packdata
 		double s=schvec.get(n-1); // cs.center.arg() ftri.center[2].arg();
 		CircleSimple tmpcs=Schwarzian.getThirdCircle(s,2,ftri.getBaseMobius(),0);
+		if (debug) { // debug=true;
+			System.out.println(" new center, v=1: "+tmpcs.center);
+		}
 		double lastangle=tmpcs.center.divide(ftri.center[2]).arg();
 		anglesum +=lastangle;
 		
@@ -586,6 +612,7 @@ public class PackCreation {
 		return p;
 	}
 
+	
 	/** 
 	 * Implementation of Scott Scheffield's 'necklace' construction
 	 * for random planar triangulations (at least as described by Gill

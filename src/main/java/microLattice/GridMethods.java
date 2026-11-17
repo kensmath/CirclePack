@@ -1,5 +1,6 @@
 package microLattice;
 
+import allMains.CPBase;
 import complex.Complex;
 import dcel.CombDCEL;
 import dcel.PackDCEL;
@@ -183,8 +184,8 @@ public class GridMethods {
 		newPack.setGamma(m2v[n-n2n][n+n2n]);
 
 		// set radii/centers
-		Complex uz=new Complex(0.5,-Math.sqrt(3)/2.0);
-		Complex wz=new Complex(0.5,Math.sqrt(3)/2.0);
+		Complex uz=new Complex(0.5,-CPBase.sqrt3by2);
+		Complex wz=new Complex(0.5,CPBase.sqrt3by2);
 		
 		for (int u=0;u<=n;u++) 
 			for (int w=0;w<=n+u;w++) {

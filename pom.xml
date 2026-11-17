@@ -96,7 +96,11 @@
 		    <artifactId>jcefmaven</artifactId>
     		<version>146.0.10</version>
 		</dependency>
-
+    	<dependency>	
+	        <groupId>org.jgrapht</groupId>
+        	<artifactId>jgrapht-core</artifactId>
+        	<version>1.5.2</version>
+    	</dependency>
     </dependencies>
 
     <build>
@@ -193,7 +197,8 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <executions>
+			    <version>3.3.0</version> 
+               	<executions>
                     <execution>
                         <id>default-jar</id>
                         <phase>none</phase>

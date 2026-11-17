@@ -85,7 +85,7 @@ public abstract class CPBase {
 	public static final Complex []omega3= 
 		{new Complex(1.0),new Complex(-.5,CPBase.sqrt3by2),new Complex(-.5,-CPBase.sqrt3by2)};
 	public static CircleSimple C_b=
-			new CircleSimple(new Complex(4-Math.sqrt(3)),Math.sqrt(3));
+			new CircleSimple(new Complex(4-sqrt3),sqrt3);
 	
 	// abstract methods that must be implemented by derived classes
 	public abstract void myMsg(String str); // generic message

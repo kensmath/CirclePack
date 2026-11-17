@@ -41,8 +41,7 @@ import util.StringUtil;
  * 
  */
 public class SchwarzPack extends PackExtender {
-	final static double sqrt3=Math.sqrt(3);
-	final static double S3=1.0-1.0/sqrt3; // schwarzian of degree 3.
+	final static double S3=1.0-1.0/CPBase.sqrt3; // schwarzian of degree 3.
 
 	// store 'SchEdgeData' array for edges
 	//    subject to adjustment; 'theEdges[j]' holds

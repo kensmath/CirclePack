@@ -79,7 +79,7 @@ public class Schwarzian {
 	final static Mobius gFix2=
 			new Mobius(CPBase.omega3[2].times(-1.0),CPBase.omega3[2].times(2.0),
 					new Complex(0.0),new Complex(1.0));
-	final static double oosq3=1/Math.sqrt(3);
+	final static double oosq3=1/CPBase.sqrt3;
 	final static CircleSimple fourthCircle=new CircleSimple(new Complex(4.0),Math.sqrt(3.0));
 		
 	/**

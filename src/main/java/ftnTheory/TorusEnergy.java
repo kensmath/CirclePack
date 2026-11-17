@@ -3,6 +3,7 @@ package ftnTheory;
 import java.util.Random;
 import java.util.Vector;
 
+import allMains.CPBase;
 import allMains.CirclePack;
 import exceptions.CombException;
 import geometry.EuclMath;
@@ -15,7 +16,7 @@ import util.CmdStruct;
 
 public class TorusEnergy extends PackExtender {
 	
-	static double mycon=Math.sqrt(1/Math.sqrt(3));
+	static double mycon=Math.sqrt(1.0/CPBase.sqrt3);
 	
 	PackData homePack;  // the original torus for reference
 	PackData tmpPack;   // pack for speculative energy computations

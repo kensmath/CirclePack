@@ -7184,11 +7184,10 @@ public class PackData{
 			schvals.add(he.getSchwarzian());
 			he=he.prev.twin;
 		}
-		int order=MathUtil.getOrder(vert.aim);
+		int order=MathUtil.getOrder(vert.aim); // wrapping?
 		PackData p=PackCreation.seed(schvals,cs,err,order);
 		return p;
 	}
-	
 	
 	/** 
 	 * ArrayList of bdry errors, vis-a-vis orthopack:

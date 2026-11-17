@@ -244,20 +244,13 @@ public class SchwarzMap extends PackExtender {
 						PackData newP=PackData.schFlowerErr(
 							extenderPD.packDCEL.vertices[extenderPD.nodeCount], err, cs);
 						PackDCEL ncel=newP.packDCEL;
-						PackDCEL dcel=extenderPD.packDCEL;
-						for (int v=1;v<=extenderPD.nodeCount;v++) {
-							Vertex vert=ncel.vertices[v];
-							Complex cent=vert.center;
-							double rad=vert.rad;
-							dcel.setVertCenter(v,cent);
-							dcel.setVertRadii(v, rad);
-						}
-						
-						// get two positions for c_1
+						ncel.fixDCEL(extenderPD);
 						int nc=extenderPD.nodeCount;
-						cpCommand(extenderPD,"Disp -w -c -cfc5 1 -ec5t3 1 "+nc);
-						dcel.setVertCenter(1,cs.center);
-						dcel.setVertRadii(1, cs.rad);
+						cpCommand(extenderPD,"set_screen -d");
+						cpCommand(extenderPD,"set_screen -a");
+						cpCommand(extenderPD,"Disp -w -c -cn -cfc5 1 -ec5t3 1 "+nc);
+						extenderPD.packDCEL.setVertCenter(1,cs.center);
+						extenderPD.packDCEL.setVertRadii(1,cs.rad);
 						cpCommand(extenderPD,"disp -cfc195 1 -ec195t2 1 "+nc);
 						msg("Flower error:  radius "+String.format("%.6e",err.x)+";   angle "+String.format("%.6e",err.y));
 						hit++;
@@ -625,6 +618,45 @@ public class SchwarzMap extends PackExtender {
 								"; computed by formula = "+comp);
 						return 1;
 					}
+					case 'z': // recursion matrix output
+					{
+						CPBase.Dlink=new DoubleLink();
+						double[] uzian=new double[fd+1];
+						for (int j=1;j<=fd;j++) {
+							uzian[j]=1.0-extenderPD.getSchwarzian(spokes[j]);
+							CPBase.Dlink.add(uzian[j]);
+						}
+			
+						// 
+						Mobius[] recurMob=SchFlowerData.recurMatrices(uzian); 
+						StringBuilder strbld=new StringBuilder("Recurrence Matrix: degree="+flowerDegree);
+						CirclePack.cpb.msg(strbld.toString());
+						
+						strbld=new StringBuilder("  uzians =: ");
+						for (int j=1;j<=flowerDegree;j++)
+							strbld.append(String.format("%.6e", uzian[j])+" ");
+						CirclePack.cpb.msg(strbld.toString());
+						
+						CirclePack.cpb.msg("  Mobius:");
+						CirclePack.cpb.msg("      "+recurMob[0].a+"   "+recurMob[0].b);
+						CirclePack.cpb.msg("      "+recurMob[0].c+"   "+recurMob[0].d);
+						strbld=new StringBuilder("  Successive points: "+String.format("%.6e",1.0)+",  ");
+						double[] point=new double[2];
+						point[0]=1.0;
+						point[1]=1.0;
+						for (int j=1;j<=flowerDegree;j++) {
+							Mobius mob=(Mobius)recurMob[j];
+							double top=mob.a.x*point[0]+mob.b.x*point[1];
+							double bottom=mob.c.x*point[0]+mob.d.x*point[1];
+							point[0]=top;
+							point[1]=bottom;
+							double nextreal=top/bottom;
+							strbld.append(String.format("%.6e",nextreal)+",  ");
+						}
+						CirclePack.cpb.msg(strbld.toString());
+						return 1;
+					}
+
 					} // end of switch
 				} // done with next flag
 			} // end of while

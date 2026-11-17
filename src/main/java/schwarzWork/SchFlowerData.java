@@ -2,11 +2,14 @@ package schwarzWork;
 
 import java.util.ArrayList;
 
+import allMains.CPBase;
 import allMains.CirclePack;
 import complex.Complex;
 import exceptions.DataException;
 import geometry.CircleSimple;
+import math.Mobius;
 import packing.PackCreation;
+import packing.PackData;
 
 /**
  * Work with intrinsic schwarzians of individual 
@@ -60,9 +63,6 @@ import packing.PackCreation;
  *
  */
 public class SchFlowerData {
-	final static double sqrt3=Math.sqrt(3);
-	final static double oosq3=1/sqrt3;
-
 	public int N; // number of faces (degree for interior)
 	public double[] uzian; // typically u_1,..,u_{n-3} are data
 	public double[] radius; // eucl radii r_j, j=1,..,n-1 (r_1=r_{n-1}=1
@@ -116,7 +116,7 @@ public class SchFlowerData {
 		double[] straints=new double[N+1];
 		straints[0]=0.0;
 		straints[1]=1.0;
-		straints[2]=sqrt3*uzian[1];
+		straints[2]=CPBase.sqrt3*uzian[1];
 		
 		t[1]=0.0;
 		radius[1]=radius[N-1]=recipSqRad[1]=recipSqRad[N-1]=1.0;
@@ -145,7 +145,7 @@ public class SchFlowerData {
 					return 0;
 				}
 				double r=1/(recipSqRad[j-2]*recipSqRad[j-2]); // same rad as previous
-				t[j]=t[j-2]-2.0*uzian[j]*sqrt3*r; // but to left of c(j-1)
+				t[j]=t[j-2]-2.0*uzian[j]*CPBase.sqrt3*r; // but to left of c(j-1)
 				recipSqRad[j]=recipSqRad[j-2];
 				straints[j]=straints[j-2];
 				hits[j]=1;
@@ -155,7 +155,7 @@ public class SchFlowerData {
 				t[j]=t[j-1]+tdata[0];
 				recipSqRad[j]=tdata[1];
 				radius[j]=1/(tdata[1]*tdata[1]);
-				straints[j]=(-1.0)*(sqrt3*uzian[j-1]*straints[j-1]-straints[j-2]);
+				straints[j]=(-1.0)*(CPBase.sqrt3*uzian[j-1]*straints[j-1]-straints[j-2]);
 				branchDeg++;
 				hits[j]=1;
 			}
@@ -165,14 +165,14 @@ public class SchFlowerData {
 				recipSqRad[j]=tdata[1];
 				t[j]=t[j-1]+dspmt;
 				radius[j]=1/(tdata[1]*tdata[1]);
-				straints[j]=sqrt3*uzian[j-1]*straints[j-1]-straints[j-2];
+				straints[j]=CPBase.sqrt3*uzian[j-1]*straints[j-1]-straints[j-2];
 				hits[j]=1;
 			}
 		}
 
 		// now, compute the last three uzians
 		if (N==3) {
-			uzian[N-2]=uzian[N-1]=uzian[N]=oosq3;
+			uzian[N-2]=uzian[N-1]=uzian[N]=1/CPBase.sqrt3;
 			return 1;
 		}
 
@@ -186,7 +186,7 @@ public class SchFlowerData {
 
 // debugging
 // alternate computation of u_{n-2}
-//		double unm2=(1+straints[N-3])/(sqrt3*straints[N-2]);
+//		double unm2=(1+straints[N-3])/(CPBase.sqrt3*straints[N-2]);
 //		System.out.println("u_{n-2} by 'compLast' is "+uzian[N-2]+
 //				"; and with constraints is "+unm2);
 		
@@ -214,9 +214,9 @@ public class SchFlowerData {
 		double[] answers=new double[4];
 		double delta=2.0*Math.sqrt(rm3);
 		answers[0]=tang+delta;
-		answers[1]=oosq3*(Math.sqrt(rm3)+Math.sqrt(rm3/rm4));
-		answers[2]=2.0*oosq3/(delta);
-		answers[3]=answers[0]*oosq3/2.0;
+		answers[1]=(Math.sqrt(rm3)+Math.sqrt(rm3/rm4))/CPBase.sqrt3;
+		answers[2]=2.0/(delta*CPBase.sqrt3);
+		answers[3]=answers[0]/(2.0*CPBase.sqrt3);
 		return answers;
 	}
 	
@@ -228,7 +228,7 @@ public class SchFlowerData {
 	 */
 	public static double[] Sit1(double u) {
 		double[] tdata=new double[2];
-	    tdata[0]=2.0*sqrt3*u;
+	    tdata[0]=2.0*CPBase.sqrt3*u;
 	    tdata[1]=1.0;
 	    return tdata;
 	}
@@ -241,8 +241,8 @@ public class SchFlowerData {
 	 */
 	public static double[] Sit2(double u) {
 		double[] tdata=new double[2];
-	    tdata[0]=2/(sqrt3*u);
-	    tdata[1]=sqrt3*u;
+	    tdata[0]=2/(CPBase.sqrt3*u);
+	    tdata[1]=CPBase.sqrt3*u;
 	    return tdata;
 	}
 
@@ -257,8 +257,8 @@ public class SchFlowerData {
 	 */
 	public static double[] Sit3(double u,double isqr,double isqR) {
 		double[] tdata=new double[2];
-	    tdata[0]=2/(isqR*isqR*sqrt3*u-isqR*isqr);
-	    tdata[1]=sqrt3*u*isqR-isqr; 
+	    tdata[0]=2/(isqR*isqR*CPBase.sqrt3*u-isqR*isqr);
+	    tdata[1]=CPBase.sqrt3*u*isqR-isqr; 
 	    return tdata;
 	}
 	
@@ -275,7 +275,7 @@ public class SchFlowerData {
 	public static double[] Sit4(double u,double isqr,double isqR) {
 		double [] tdata=new double[2];
 		if (Math.abs(isqR)<.008) { // nghb tangent to center at infinity
-			tdata[0]=2*sqrt3*u/(isqr*isqr);
+			tdata[0]=2*CPBase.sqrt3*u/(isqr*isqr);
 	        tdata[1]=isqr;
 	        return tdata;
 		}
@@ -311,7 +311,7 @@ public class SchFlowerData {
 	 * 	+	r_j=1/(C_j)^2 and 
 	 * 	+	displacement delta_j=2/(C_j*C_{j+1}), 
 	 *      1<=j<=N-2
-	 * 	+	u_{N-2}=(1+C_{N-3})/(sqrt3*C_{N-2}) 
+	 * 	+	u_{N-2}=(1+C_{N-3})/(CPBase.sqrt3*C_{N-2}) 
 	 *      (which is (*))
 	 * 
 	 * @param uz uzians, indexed from 1
@@ -332,7 +332,7 @@ public class SchFlowerData {
 		// recursively define C_{j+1} for j=1,...,(n-3)
 		// keep going even if a negative is encountered
 		for (int j=1;j<=(N-3);j++) {
-			double cjp1=sqrt3*uz[j]*Cj-Cjm1;
+			double cjp1=CPBase.sqrt3*uz[j]*Cj-Cjm1;
 			if (cjp1<=0.0) {
 				allpos=false;
 				cjp1 *=-1.0;
@@ -381,7 +381,35 @@ public class SchFlowerData {
 	 * @return double
 	 */
 	public static double uniformS(int N,double anglesum) {
-		return 1.0-(2.0*Math.cos(anglesum/(2.0*N))/sqrt3);
+		return 1.0-(2.0*Math.cos(anglesum/(2.0*N))/CPBase.sqrt3);
 	}
+	
+	/** 
+	 * Build the matrices for the recursive expressions 
+	 * for "constraints" from formula 11 in "A Discrete
+	 * Schwarzian Derivative via Circle Packing",
+	 * Geometry (2025). The uzians (u=1-s) are those of
+	 * a flower iff the product of these matrices is
+	 * +/- 1.						
+	 * @param uzians double[]
+	 * @param order int
+	 * @return Mobius[], 0 entry is product of others, 1-N.
+	 */
+	
+	public static Mobius[] recurMatrices(double[] uzians) {
+		int N=uzians.length-1;
+		if (N<4)
+			return null;
+		Mobius[] mobs=new Mobius[N+1];
+		mobs[0]=new Mobius(); // identity
+		for (int j=1;j<=N;j++) {
+			mobs[j]=new Mobius(new Complex(0),new Complex(1.0),
+					new Complex(-1.0),new Complex(CPBase.sqrt3*uzians[j]));
+			mobs[0]=(Mobius)mobs[0].rmultby(mobs[j]);
+		}
+		return mobs;
+	}
+	
+	
 			
 }
