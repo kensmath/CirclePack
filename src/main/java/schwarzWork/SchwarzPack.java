@@ -15,6 +15,7 @@ import listManip.HalfLink;
 import listManip.NodeLink;
 import packing.PackData;
 import packing.PackExtender;
+import rePack.SchwarzPacker;
 import util.CmdStruct;
 import util.ColorUtil;
 import util.StringUtil;
@@ -156,6 +157,40 @@ public class SchwarzPack extends PackExtender {
 		Vector<String> items=null;
 		int count=0;
 		
+		// ============ repack ==============
+		//  as of 12/2026, Ken/Claude algorithm
+		if (cmd.startsWith("repack")) {
+			boolean useSchw=false;
+			if (flagSegs!=null && flagSegs.size()>0)
+				items=(Vector<String>)flagSegs.get(0); // just one seqment
+	    	if (items!=null && items.size()>0 && StringUtil.isFlag(items.get(0)) &&
+	    		items.get(0).startsWith("-s"))
+	    		useSchw=true;
+	  	  int ans=SchwarzPacker.schwarzianPack(extenderPD,useSchw);
+		  if (ans<0) { // some error
+			  StringBuilder strbld=new StringBuilder();
+			  ans=-1*ans;
+			  if (ans==1 || ans==2)
+				  strbld.append("Empty or malformed packing");
+			  else if (ans==3)
+				  strbld.append("some positive aim not a multiple of 2pi");
+			  else if (ans==4)
+				  strbld.append("some branching violates flower degree");
+			  else if (ans==5)
+				  strbld.append("compact surface, but total branching is not even");
+			  else if (ans==6)
+				  strbld.append("on sphere cannot branch next to vertex with half the branching");
+			  else if (ans==7)
+				  strbld.append("no convergence with either starting seed");
+			  else if (ans==8)
+				  strbld.append("layout failed or inconsistent");
+			  else
+				  strbld.append("failed for some other reasong");
+			  CirclePack.cpb.errMsg(strbld.toString());
+			  return 0;
+		  }
+		  return ans;
+	  }
 		// ============ analyze edge origin ========
 		if (cmd.startsWith("anal")) {
 			HalfEdge edge=HalfLink.grab_one_edge(extenderPD, flagSegs);

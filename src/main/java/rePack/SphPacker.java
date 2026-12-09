@@ -2,7 +2,6 @@ package rePack;
 
 import JNI.GOPackException;
 import JNI.GOPackNative;
-
 import allMains.CPBase;
 import allMains.CirclePack;
 import complex.Complex;
@@ -13,18 +12,25 @@ import input.CommandStrParser;
 import packing.PackData;
 
 /**
- * Spherical circle packing computations. Currently 
- * this is only for maximal packing of a sphere.
+ * Spherical circle packing computations. Originally
+ * this was only for maximal packing of a sphere.
  * As of 8/2026, Claude incorporated use of the
  * C++ version of GOPack for large max packings.
  * Normalization puts alph at the north pole and
- * centroid of tangency points at the origin in 3D. 
+ * centroid of tangency points at the origin in 3D.
+ * 
+ * As of 12/2026, Claude code to compute branched
+ * packings of the sphere is incorporated in a
+ * static method. There is still work to be done
+ * on this --- for example, methods need to be 
+ * developed to find alternate packings in the case
+ * of non-uniqueness. The code normalizes to put
+ * the centroid of tangency points at the 3D origin.
 
  * @author kens 1/2021, 3/2023, 8/2026
  */
 public class SphPacker extends RePacker {
 	
-    public static final double MPI2=2.0*Math.PI;
     int punc_vert;
     boolean swap=false;
     

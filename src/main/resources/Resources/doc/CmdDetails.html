@@ -2705,24 +2705,7 @@ two side-pairings</td></tr>
 
 	'prefix' and 'suffix' are put at beginning and end of output.
 
-	The {datatypes} (separated by spaces) are one or more of: 
-	   - literal strings in " ".
-	   - for vertices: VI = circle index, VF = vert flower, VZ = circle center,
-	     XYZ= circle center XYZ coords,
-	     VA = angle sum, VT = angle target, VD = degree,
-	     VM = vertex map, VR = radius, VC = color,
-	     VSpq = sharp ftn (pack p to q), Varg = arg(center).
-	   - for faces: FI = face index, (FZ = corner locations),
-	     FC = face color, (FA = face area), FV = face vertices,
-	     FDZ = dual circle center, FDR = dual cirlce radius
-	   - for edges: EI = end indices, EDZ = dual edge endpoints,
-	     EDI = dual edge indices (face indices)
-	        (EC = color), (EL = actual length), (ER = intended length) (some of these are not yet implemented)
-	   - general: Mob = Mobius transformations, specified by label
-	     tr = trace^2 (complex) for current mobius,
-	     Path = current path of x,y coords,
-	     #N = nodecount, #F = facecount, 
-
+	The {datatypes} (separated by spaces) are shown below.
 	The {list} is our usual way of specifying lists of vertices,
 	faces, or edges. (Must agree with datatype being requested.)
 
@@ -2730,6 +2713,76 @@ two side-pairings</td></tr>
 	for linefeed, \t for tag, "" for single ", \\ for single \.
 
 </blockquote>
+<strong>&nbsp;&nbsp;&nbsp;&nbsp; Options:</strong>
+<blockquote>
+<table>
+<tr><td width="25%" valign="top">...</td>
+<td width="65%" align="left"> literal text in quotes "{text}"</td></tr>
+<tr><td width="25%" valign="top">VI</td>
+<td width="65%" align="left"> circle index</td></tr>
+<tr><td width="25%" valign="top">VF</td>
+<td width="65%" align="left"> vertex flower</td></tr>
+<tr><td width="25%" valign="top">VZ</td>
+<td width="65%" align="left"> circle center</td></tr>
+<tr><td width="25%" valign="top">XYZ</td>
+<td width="65%" align="left"> circle center xyz coords</td></tr>
+<tr><td width="25%" valign="top">VA</td>
+<td width="65%" align="left"> vertex anglesum </td></tr>
+<tr><td width="25%" valign="top">VT</td>
+<td width="65%" align="left"> vertex target</td></tr>
+<tr><td width="25%" valign="top">VD</td>
+<td width="65%" align="left"> vertex degree</td></tr>
+<tr><td width="25%" valign="top">VM</td>
+<td width="65%" align="left"> vertex map</td></tr>
+<tr><td width="25%" valign="top">VR</td>
+<td width="65%" align="left"> circle radius</td></tr>
+<tr><td width="25%" valign="top">VC</td>
+<td width="65%" align="left"> circle color</td></tr>
+<tr><td width="25%" valign="top">VSqr</td>
+<td width="65%" align="left"> sharp ftn (pack p to q)</td></tr>
+<tr><td width="25%" valign="top">Varg</td>
+<td width="65%" align="left"> center argument</td></tr>
+<tr><td width="25%" valign="top">Fi</td>
+<td width="65%" align="left"> face index</td></tr>
+<tr><td width="25%" valign="top">FZ</td>
+<td width="65%" align="left"> face corner locations</td></tr>
+<tr><td width="25%" valign="top">FC</td>
+<td width="65%" align="left"> face color</td></tr>
+<tr><td width="25%" valign="top">FA</td>
+<td width="65%" align="left"> face area</td></tr>
+<tr><td width="25%" valign="top">FV</td>
+<td width="65%" align="left"> face vertices</td></tr>
+<tr><td width="25%" valign="top">FDZ</td>
+<td width="65%" align="left"> face dual circle center</td></tr>
+<tr><td width="25%" valign="top">FDR</td>
+<td width="65%" align="left"> face dual circle radius</td></tr>
+<tr><td width="25%" valign="top">EI</td>
+<td width="65%" align="left"> edge end vertices</td></tr>
+<tr><td width="25%" valign="top">EDZ</td>
+<td width="65%" align="left"> edge end centers</td></tr>
+<tr><td width="25%" valign="top">EDI</td>
+<td width="65%" align="left"> dual edge face indices</td></tr>
+<tr><td width="25%" valign="top">EC</td>
+<td width="65%" align="left"> edge color</td></tr>
+<tr><td width="25%" valign="top">EL</td>
+<td width="65%" align="left"> edge actual length</td></tr>
+<tr><td width="25%" valign="top">ER</td>
+<td width="65%" align="left"> edge intended length</td></tr>
+<tr><td width="25%" valign="top">Mob</td>
+<td width="65%" align="left"> Mobius transformation, specified by label </td></tr>
+<tr><td width="25%" valign="top">tr</td>
+<td width="65%" align="left"> trace^2 (complex) for current mobius </td></tr>
+<tr><td width="25%" valign="top">path</td>
+<td width="65%" align="left"> current path (x,y) coordinates</td></tr>
+<tr><td width="25%" valign="top">#N</td>
+<td width="65%" align="left"> nodecount</td></tr>
+<tr><td width="25%" valign="top">#F</td>
+<td width="65%" align="left"> facecount</td></tr>
+<tr><td width="25%" valign="top">Schw</td>
+<td width="65%" align="left"> edge schwarzian</td></tr>
+<tr><td width="25%" valign="top">Uz</td>
+<td width="65%" align="left"> edge uzian (1-schwarzian) </td></tr>
+</table></blockquote>
 <strong>&nbsp;&nbsp;&nbsp;&nbsp; Examples:</strong>
 <blockquote>
 <table>
@@ -3504,6 +3557,9 @@ script and append it to 'ClosedPath'.</td></tr>
 <tr><td width="25%" valign="top">-o</td>
 <td width="65%" align="left">  repack using "old-reliable", but slower, routines (default to this in presence of 
 		nontrivial inversive distances)</td></tr>
+<tr><td width="25%" valign="top">-s</td>
+<td width="65%" align="left"> for packing via schwarzians, use current
+	    schwarzians as the computational seed</td></tr>
 </table></blockquote>
 <strong>&nbsp;&nbsp;&nbsp;&nbsp; See Also:</strong>
 &nbsp;&nbsp;&nbsp; <a href=" max_pack">max_pack</a>&nbsp;&nbsp; <a href=" polypack">polypack</a>&nbsp;&nbsp; <a href=" perp_pack">perp_pack</a>&nbsp;&nbsp; 

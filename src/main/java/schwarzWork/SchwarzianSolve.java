@@ -15,7 +15,6 @@ import math.Mobius;
 import packing.PackData;
 import packing.PackExtender;
 import util.CmdStruct;
-import schwarzWork.IntrinsicLayout;
 
 /**
  * SchwarzianSolve, |sz|: solve the spherical circle packing problem directly

@@ -9,7 +9,6 @@ import exceptions.DataException;
 import geometry.CircleSimple;
 import math.Mobius;
 import packing.PackCreation;
-import packing.PackData;
 
 /**
  * Work with intrinsic schwarzians of individual 

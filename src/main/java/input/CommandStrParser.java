@@ -123,6 +123,7 @@ import rePack.EuclPacker;
 import rePack.GORandom;
 import rePack.HypPacker;
 import rePack.RePacker;
+import rePack.SchwarzPacker;
 import rePack.SphPacker;
 import schwarzWork.SchwarzMap;
 import schwarzWork.SchwarzPack;
@@ -3857,7 +3858,7 @@ public class CommandStrParser {
     						  throw new ParserException(
     							"set_Mobius -N {v} is for spherical only");
     					  try {
-    						  int v=Integer.parseInt(items.get(0));
+    						  int v=NodeLink.grab_one_vert(packData,items.get(0));
     						  Vertex vert=packData.packDCEL.vertices[v];
     						  mob=(Mobius)Mobius.rotate2North(vert.center);
     						  count++; 
@@ -9129,8 +9130,8 @@ public class CommandStrParser {
 	      // ========== repack ============= 
 	      else if (cmd.startsWith("repack")) {
 	    	  if (packData.hes>0) {
-	    		  CirclePack.cpb.msg("repack: no spherical algorithm yet "+
-	    				  "exists; however, you can use 'max_pack'");
+	    		  CirclePack.cpb.errMsg("For the sphere, call 'max_pack' or make "+
+	    				  "calls via SchwarzPack extender");
 	    		  return 0;
 	    	  }
 	    	  

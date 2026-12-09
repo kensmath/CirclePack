@@ -2480,24 +2480,7 @@ two side-pairings</opt>
 
 	'prefix' and 'suffix' are put at beginning and end of output.
 
-	The {datatypes} (separated by spaces) are one or more of: 
-	   - literal strings in " ".
-	   - for vertices: VI = circle index, VF = vert flower, VZ = circle center,
-	     XYZ= circle center XYZ coords,
-	     VA = angle sum, VT = angle target, VD = degree,
-	     VM = vertex map, VR = radius, VC = color,
-	     VSpq = sharp ftn (pack p to q), Varg = arg(center).
-	   - for faces: FI = face index, (FZ = corner locations),
-	     FC = face color, (FA = face area), FV = face vertices,
-	     FDZ = dual circle center, FDR = dual cirlce radius
-	   - for edges: EI = end indices, EDZ = dual edge endpoints,
-	     EDI = dual edge indices (face indices)
-	        (EC = color), (EL = actual length), (ER = intended length) (some of these are not yet implemented)
-	   - general: Mob = Mobius transformations, specified by label
-	     tr = trace^2 (complex) for current mobius,
-	     Path = current path of x,y coords,
-	     #N = nodecount, #F = facecount, 
-
+	The {datatypes} (separated by spaces) are shown below.
 	The {list} is our usual way of specifying lists of vertices,
 	faces, or edges. (Must agree with datatype being requested.)
 
@@ -2505,6 +2488,41 @@ two side-pairings</opt>
 	for linefeed, \t for tag, "" for single ", \\ for single \.
 
 </description>	
+<options>
+	<opt flag="..."> literal text in quotes "{text}"</opt>
+	<opt flag="VI"> circle index</opt>
+	<opt flag="VF"> vertex flower</opt>
+	<opt flag="VZ"> circle center</opt>
+	<opt flag="XYZ"> circle center xyz coords</opt>
+	<opt flag="VA"> vertex anglesum </opt>
+	<opt flag="VT"> vertex target</opt>
+	<opt flag="VD"> vertex degree</opt>
+	<opt flag="VM"> vertex map</opt>
+	<opt flag="VR"> circle radius</opt>
+	<opt flag="VC"> circle color</opt>
+	<opt flag="VSqr"> sharp ftn (pack p to q)</opt>
+	<opt flag="Varg"> center argument</opt>
+	<opt flag="Fi"> face index</opt>
+	<opt flag="FZ"> face corner locations</opt>
+	<opt flag="FC"> face color</opt>
+	<opt flag="FA"> face area</opt>
+	<opt flag="FV"> face vertices</opt>
+	<opt flag="FDZ"> face dual circle center</opt>
+	<opt flag="FDR"> face dual circle radius</opt>
+	<opt flag="EI"> edge end vertices</opt>
+	<opt flag="EDZ"> edge end centers</opt>
+	<opt flag="EDI"> dual edge face indices</opt>
+	<opt flag="EC"> edge color</opt>
+	<opt flag="EL"> edge actual length</opt>
+	<opt flag="ER"> edge intended length</opt>
+	<opt flag="Mob"> Mobius transformation, specified by label </opt>
+	<opt flag="tr"> trace^2 (complex) for current mobius </opt>
+	<opt flag="path"> current path (x,y) coordinates</opt>
+	<opt flag="#N"> nodecount</opt>
+	<opt flag="#F"> facecount</opt>
+	<opt flag="Schw"> edge schwarzian</opt>
+	<opt flag="Uz"> edge uzian (1-schwarzian) </opt>
+</options>
 <examples>
 <instance text="output %centers\nC=[ :: VZ 'quote'\n'quote' :: b :: ] -f dummy.m">	creates matlab file 'dummy.m' with 2 x n matrix C of centers for boundary vertices.
 </instance>
@@ -3211,6 +3229,8 @@ script and append it to 'ClosedPath'.</instance>
 	<opt flag="-v {v..}"> repack only specified circles </opt>
 	<opt flag="-o">  repack using "old-reliable", but slower, routines (default to this in presence of 
 		nontrivial inversive distances)</opt>
+	<opt flag="-s"> for packing via schwarzians, use current
+	    schwarzians as the computational seed</opt>
 </options>		
 
 	NOTE: There is currently no way to interrupt a repack computation

@@ -12,7 +12,6 @@ import allMains.CPBase;
 import allMains.CirclePack;
 import combinatorics.komplex.DcelFace;
 import combinatorics.komplex.HalfEdge;
-import combinatorics.komplex.Vertex;
 import complex.Complex;
 import dcel.PackDCEL;
 import exceptions.CombException;
@@ -190,7 +189,8 @@ public class SchwarzMap extends PackExtender {
 				items=its.next();
 				String str=items.get(0);
 				if (StringUtil.isFlag(str)) {
-					switch (str.charAt(1)) {
+					char c=str.charAt(1);
+					switch (c) {
 					
 					case 'c': // cycle the sequence of schwarzians
 					{
@@ -256,7 +256,8 @@ public class SchwarzMap extends PackExtender {
 						hit++;
 						break;
 					}
-					case 's': // read/store schwarzians; see also 'u'
+					case 's': // fall through
+					case 'S': // read/store schwarzians; see also 'u' and 'U'
 					{
 						items.remove(0);
 						DoubleLink dlink=new DoubleLink(extenderPD,items);
@@ -275,17 +276,19 @@ public class SchwarzMap extends PackExtender {
 						double[] uzian=new double[fd+1];
 						for (int j=1;j<=fd;j++)
 							uzian[j]=1.0-extenderPD.getSchwarzian(spokes[j]);
-						SchFlowerData sfd=null;
-						try {
-							sfd=new SchFlowerData(uzian);
-						} catch (DataException dex) {
-							Oops(dex.getMessage());
-							sfd=null;
-							return hit;
+						if (c=='s') { // recompute the last three schwarzians
+							SchFlowerData sfd=null;
+							try {
+								sfd=new SchFlowerData(uzian);
+							} catch (DataException dex) {
+								Oops(dex.getMessage());
+								sfd=null;
+								return hit;
+							}
+							// store schwarzians of last 3
+							for (int j=fd-2;j<=fd;j++)
+								extenderPD.setSchwarzian(spokes[j],1.0-uzian[j]);
 						}
-						// store schwarzians of last 3
-						for (int j=fd-2;j<=fd;j++)
-							extenderPD.setSchwarzian(spokes[j],1.0-uzian[j]);
 						
 						// update sliders
 						if (extenderPD.schFlowerSliders!=null) {
@@ -293,8 +296,10 @@ public class SchwarzMap extends PackExtender {
 						}
 						break;
 					}
-					case 'u': // read vector of u-variable for uzians; 
-							  // see also 's'
+					case 'u': // fall through
+					case 'U': 
+						// read vector of u-variable for uzians; 
+						// see also 's'
 					{
 						items.remove(0);
 						DoubleLink dlink=new DoubleLink(extenderPD,items);
@@ -305,8 +310,9 @@ public class SchwarzMap extends PackExtender {
 						Iterator<Double> dls=dlink.iterator();
 						int tick=1;
 						while(dls.hasNext()) {
-							extenderPD.setSchwarzian(spokes[tick],1.0-dls.next());
-							tick++;
+							double uz=dls.next();
+							extenderPD.setSchwarzian(spokes[tick],1.0-uz);
+							tick++; // extenderPD.getSchwarzian(spokes[tick]);
 							hit++;
 						}
 						
@@ -314,17 +320,20 @@ public class SchwarzMap extends PackExtender {
 						double[] uzian=new double[fd+1];
 						for (int j=1;j<=fd;j++)
 							uzian[j]=1.0-extenderPD.getSchwarzian(spokes[j]);
-						SchFlowerData sfd=null;
-						try {
-							sfd=new SchFlowerData(uzian);
-						} catch (DataException dex) {
-							Oops(dex.getMessage());
-							sfd=null;
-							return hit;
+						if (c=='u') { // lower case means we compute the last
+									  // three uzians.
+							SchFlowerData sfd=null;
+							try {
+								sfd=new SchFlowerData(uzian);
+							} catch (DataException dex) {
+								Oops(dex.getMessage());
+								sfd=null;
+								return hit;
+							}
+							// store schwarzians of last 3
+							for (int j=fd-2;j<=fd;j++)
+								extenderPD.setSchwarzian(spokes[j],1.0-uzian[j]);
 						}
-						// store schwarzians of last 3
-						for (int j=fd-2;j<=fd;j++)
-							extenderPD.setSchwarzian(spokes[j],1.0-uzian[j]);
 						
 						// update sliders
 						if (extenderPD.schFlowerSliders!=null) {
